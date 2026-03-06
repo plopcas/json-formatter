@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON Formatter & Beautifier</title>
+    <meta
+      name="description"
+      content="Format, validate, and minify JSON directly in your browser."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <h1>JSON Formatter & Beautifier</h1>
+          <p class="hero-copy">
+            Paste JSON on the left to validate and format it automatically on the
+            right.
+          </p>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="Formatter controls">
+        <div class="toolbar-group">
+          <button id="formatButton" type="button">Format</button>
+          <button id="minifyButton" type="button" class="secondary">Minify</button>
+          <button id="clearButton" type="button" class="ghost">Clear</button>
+          <button id="sampleButton" type="button" class="ghost">Load sample</button>
+        </div>
+
+        <label class="indent-control" for="indentSize">
+          Indentation
+          <select id="indentSize">
+            <option value="2" selected>2 spaces</option>
+            <option value="4">4 spaces</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="status-panel" aria-live="polite">
+        <p id="statusMessage" class="status-message idle">
+          Paste valid JSON to see formatted output.
+        </p>
+      </section>
+
+      <section class="editor-grid" aria-label="JSON editor panes">
+        <div class="editor-card">
+          <div class="editor-header">
+            <label for="inputJson">Input JSON</label>
+          </div>
+          <div class="textarea-wrap">
+            <textarea
+              id="inputJson"
+              spellcheck="false"
+              placeholder="Paste or type raw JSON here..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="editor-card">
+          <div class="editor-header">
+            <label for="outputJson">Formatted JSON</label>
+          </div>
+          <div class="textarea-wrap output-wrap">
+            <button
+              id="copyButton"
+              type="button"
+              class="icon-action"
+              aria-label="Copy formatted JSON"
+              title="Copy formatted JSON"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M9 9a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V9Zm-5 4V6a2 2 0 0 1 2-2h7" />
+              </svg>
+            </button>
+            <textarea
+              id="outputJson"
+              spellcheck="false"
+              readonly
+              placeholder="Formatted JSON will appear here..."
+            ></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
